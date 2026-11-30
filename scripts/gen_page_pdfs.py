@@ -41,6 +41,7 @@ from docs_pdf import (
 DOCS = ROOT / "docs"
 OUTPUT = DOCS / "downloads"
 EXCLUDED_SOURCES = {
+    DOCS / "changelogs" / "loadsync" / "index.md",
     DOCS / "contact.md",
     DOCS / "maintenance.md",
     DOCS / "parallel-units.md",

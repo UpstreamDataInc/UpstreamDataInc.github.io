@@ -12,7 +12,7 @@
     "../downloads/",
     document.currentScript?.src || window.location.href,
   );
-  const NON_PDF_ROUTES = new Set(["contact"]);
+  const NON_PDF_ROUTES = new Set(["contact", "changelogs/loadsync"]);
 
   function selectedEngine(article) {
     const tabSet = article.querySelector(".tabbed-set");
