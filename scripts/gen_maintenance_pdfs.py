@@ -146,11 +146,15 @@ def generate_pdf(document: MaintenanceDocument, engine: str, destination: Path) 
 
     checklist = document.checklists[engine]
     first_interval = [Paragraph("Engine Maintenance Checklist", style["heading"])]
-    for admonition in document.shared_checklist_admonitions:
-        first_interval.extend([interval_table(admonition), Spacer(1, 7)])
-    first_interval.extend([interval_table(checklist[0], 1), Spacer(1, 7)])
+    first_admonitions = (*document.shared_checklist_admonitions, checklist[0])
+    for interval_number, admonition in enumerate(first_admonitions, start=1):
+        first_interval.extend(
+            [interval_table(admonition, interval_number), Spacer(1, 7)]
+        )
     story.append(KeepTogether(first_interval))
-    for interval_number, admonition in enumerate(checklist[1:], start=2):
+    for interval_number, admonition in enumerate(
+        checklist[1:], start=len(first_admonitions) + 1
+    ):
         story.append(
             KeepTogether([interval_table(admonition, interval_number), Spacer(1, 7)])
         )
