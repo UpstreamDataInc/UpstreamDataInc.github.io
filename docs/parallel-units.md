@@ -90,7 +90,7 @@ All non-motorized breakers between each generator and the common paralleling bus
 - [x] Confirm the panels form a daisy chain: each intermediate generator connects to the preceding and following generator.
 - [x] Confirm **120-ohm termination resistors** are installed at the first and last generators in the communication chain.
 
-### Setting the Slave ID
+### Setting the Modbus Slave ID
 
 !!! warning "Engine at rest"
     Ensure the engine is completely at rest before editing parameters.
