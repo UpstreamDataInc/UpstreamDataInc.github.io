@@ -86,11 +86,13 @@ Your loadcenter may come with laser cut inserts, depending on what type of miner
 
 Miner types which need inserts:
 
+<!-- pdf-checkboxes: static -->
 - [x] Bitmain Antminer X19 series
 - [ ] Bitmain Antminer X21 series
 - [x] MicroBT Whatsminer
 - [x] Canaan Avalonminer
 - [x] Other (Contact Us)
+<!-- /pdf-checkboxes -->
 
 Before installing miners, place the inserts into the shelves with the metal flanges facing the loadcenter's exterior wall.
 
@@ -293,7 +295,7 @@ Internet is routed in via a port on the top of the LoadSync(tm) panel.
         If you would like an Upstream mechanic to help with the startup process over the phone, please [contact us](contact.md) to schedule on-call help.
 
     !!! info "Parallel generator packages"
-        Packages using DSE 8610 synchronizing controllers require a specific breaker line-up and startup sequence. Follow the [Parallel Generator Units](parallel-units.md) procedure before operating them.
+        Packages using DSE 8610 synchronizing controllers require a specific breaker line-up and startup sequence. Follow the [Parallel Generators](parallel-units.md) procedure before operating them.
 
 ## Support
 

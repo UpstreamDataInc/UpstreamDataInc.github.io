@@ -2,14 +2,13 @@
 order: 2
 ---
 
-# Parallel Generator Units
+# Parallel Generators
 
 This procedure covers safe startup, synchronization, loading, monitoring, and shutdown of parallel engine-generator packages.
 
 !!! info "Applies to"
     - **Generator package:** 5.7 L / 55 kW, natural gas or propane
     - **Controller:** DSE 8610 Synchronizing Genset Controller
-    - **Source procedure:** UDI-CDA-OPS-001, Revision 0, issued June 23, 2026
 
     Use the engineered drawings and approved site procedures for the installed equipment. Other engine, controller, fuel, or distribution configurations may require different limits and steps.
 
@@ -90,6 +89,20 @@ All non-motorized breakers between each generator and the common paralleling bus
 - [x] Confirm the MSC and CAN communication cables are connected to every generator control panel.
 - [x] Confirm the panels form a daisy chain: each intermediate generator connects to the preceding and following generator.
 - [x] Confirm **120-ohm termination resistors** are installed at the first and last generators in the communication chain.
+
+### Setting the Slave ID
+
+!!! warning "Engine at rest"
+    Ensure the engine is completely at rest before editing parameters.
+
+!!! note "Factory default"
+    The Slave ID is set to **70** on all shipped units.
+
+1. Put the controller into **Stop** mode by pressing the red **Stop/Reset** button on the DSE 8610 display.
+2. Press and hold the **Tick (✓)** button and the red **Stop/Reset** button simultaneously until the red button light turns off to enter the front-panel configuration editor.
+3. Scroll to the **Communications** section and select **Slave ID**.
+4. Use the **Up** and **Down** arrow buttons to adjust the address to the desired Slave ID.
+5. Press and hold the **Tick (✓)** button until the red light turns back on to save the settings and return the DSE 8610 to **Stop** mode.
 
 ## Start and warm up each engine
 

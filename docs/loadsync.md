@@ -13,6 +13,7 @@ LoadSync(tm) can be accessed remotely with the remote access web UI.  Please [co
 The LoadSync(tm) interface uses a sidebar on the right side of the screen for navigating between pages.
 The available pages depend on your loadcenter's hardware configuration.
 
+<!-- pdf-checkboxes: static -->
 !!! tip "Variable pages"
 
     LoadSync(tm) automatically selects which pages to display based on what type of unit you have.
@@ -36,7 +37,7 @@ The available pages depend on your loadcenter's hardware configuration.
         
         If LoadSync(tm)  is having trouble communicating with a device, it may be missing some pages.
         Sometimes this can be rectified by running rediscovery, located on the `System` page under `Advanced`.
-    
+<!-- /pdf-checkboxes -->
 
 ## Overview
 

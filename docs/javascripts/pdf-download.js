@@ -8,6 +8,11 @@
     ["13LT PSI", "13lt-psi.pdf"],
     ["22LT Mesa", "22lt-mesa.pdf"],
   ]);
+  const DOWNLOAD_ROOT = new URL(
+    "../downloads/",
+    document.currentScript?.src || window.location.href,
+  );
+  const NON_PDF_ROUTES = new Set(["contact"]);
 
   function selectedEngine(article) {
     const tabSet = article.querySelector(".tabbed-set");
@@ -35,11 +40,26 @@
     }
 
     link.href = new URL(
-      `../downloads/maintenance/${filename}`,
-      window.location.href,
+      `maintenance/${filename}`,
+      DOWNLOAD_ROOT,
     ).href;
     link.download = `maintenance-${filename}`;
     link.textContent = `Download ${engine} PDF`;
+    link.hidden = false;
+  }
+
+  function updatePageDownloadLink(link, article, path) {
+    const route = path.replace(/^\/+/, "") || "index";
+    const heading = article.querySelector("h1")?.cloneNode(true);
+    heading?.querySelectorAll(".headerlink").forEach((item) => item.remove());
+    const title = heading?.textContent.trim() || "Page";
+    let filename = `${route.replaceAll("/", "-")}.pdf`;
+    if (route === "index") filename = "loadcenters.pdf";
+    if (route === "parallel-units") filename = "parallel-generator-units.pdf";
+
+    link.href = new URL(`${route}.pdf`, DOWNLOAD_ROOT).href;
+    link.download = filename;
+    link.textContent = `Download ${title} PDF`;
     link.hidden = false;
   }
 
@@ -49,7 +69,9 @@
       .replace(/\/+$/, "");
     const article = document.querySelector(".md-content__inner");
 
-    if (!path.endsWith("/maintenance") || !article) return;
+    const isMaintenance = path.endsWith("/maintenance");
+    const route = path.replace(/^\/+/, "") || "index";
+    if (!article || NON_PDF_ROUTES.has(route)) return;
 
     let link = article.querySelector(".pdf-download");
     if (!link) {
@@ -57,16 +79,22 @@
       link.className = "md-button pdf-download";
       article.prepend(link);
 
-      article
-        .querySelectorAll(".tabbed-set > input[type='radio']")
-        .forEach((input) => {
-          input.addEventListener("change", () => {
-            updateDownloadLink(link, article);
+      if (isMaintenance) {
+        article
+          .querySelectorAll(".tabbed-set > input[type='radio']")
+          .forEach((input) => {
+            input.addEventListener("change", () => {
+              updateDownloadLink(link, article);
+            });
           });
-        });
+      }
     }
 
-    updateDownloadLink(link, article);
+    if (isMaintenance) {
+      updateDownloadLink(link, article);
+    } else {
+      updatePageDownloadLink(link, article, path);
+    }
   }
 
   if (typeof window.document$ !== "undefined") {
