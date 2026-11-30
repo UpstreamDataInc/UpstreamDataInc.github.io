@@ -12,20 +12,20 @@ Documentation website for Upstream Data hardware products (loadcenters, mining c
 
 ```bash
 # Install dependencies (requires Python >=3.13)
-pip install zensical
+uv sync --locked
 
 # Build the site (outputs to site/)
-zensical build --clean
+bash scripts/build.sh
 
-# Full dependency install via Poetry
-poetry install
+# Preview locally (generates PDFs before serving)
+bash scripts/serve.sh
 ```
 
 There are no test or lint commands — this is a content-only documentation site.
 
 ## Deployment
 
-Automatic via GitHub Actions on push to `main` or `master`. The workflow (`.github/workflows/docs.yml`) installs zensical, runs `zensical build --clean`, and deploys the `site/` directory to GitHub Pages.
+Automatic via GitHub Actions on push to `main` or `master`. The workflow (`.github/workflows/docs.yml`) installs dependencies with `uv sync --locked`, runs `scripts/build.sh` to generate PDFs and build the site, and deploys the `site/` directory to GitHub Pages.
 
 ## Architecture
 

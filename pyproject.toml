@@ -12,11 +12,3 @@ dependencies = [
     "tomli-w>=1.0",
     "zensical (>=0.0.20,<0.0.21)"
 ]
-
-
-[tool.poetry]
-package-mode = false
-
-[build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"

@@ -17,15 +17,12 @@ jobs:
     steps:
       - uses: actions/configure-pages@v5
       - uses: actions/checkout@v5
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v9
         with:
-          python-version: 3.x
-      - run: pip install "zensical>=0.0.20,<0.0.21" "tomli-w>=1.0" "reportlab>=4.4.4,<5.0.0" "svglib>=2.1.0,<3.0.0"
-      - run: python scripts/gen_nav.py
-      - run: python scripts/gen_maintenance_pdfs.py
-      - run: python scripts/gen_parallel_units_pdf.py
-      - run: python scripts/gen_page_pdfs.py
-      - run: zensical build --clean
+          python-version: "3.14"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: bash scripts/build.sh
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
