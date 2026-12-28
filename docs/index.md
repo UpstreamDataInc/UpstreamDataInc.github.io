@@ -136,13 +136,22 @@ For software configuration and remote access, see the [LoadSync Guide](loadsync.
 
 The easiest way to connect internet to a loadcenter is with Starlink.
 
-Internet is routed in via a port on the top of the LoadSync(tm) panel.
+Internet is routed in via an Ethernet port on the top of the LoadSync(tm) panel. On panels with two Ethernet ports connected to the same internal switch, either port can connect the site router and the other can connect the miner network switch. Confirm the layout for your panel revision.
+
+Additional LAN devices may connect to an available switch port where provided. Use an approved cable entry and suitable gland; [contact us](contact.md) for panel-specific guidance before modifying an enclosure.
+
+!!! note "Network availability during a shutdown"
+    To keep a network device reachable when the generator stops, the device itself and all required network components (including the router, modem and switches) must remain powered. Connecting a device to LoadSync does not provide backup power to that device.
+
+### Multiple sites
+
+Use distinct, non-overlapping LAN subnets at each site and avoid overlap with the network from which you connect remotely. If the Starlink router cannot select a suitable different subnet, use a separate router with Starlink in bypass mode. Choose a router configuration you can maintain. Fleet Manager does not replace the need for distinct subnets when using Tailscale to access multiple sites directly.
 
 === "Starlink"
 
     !!! tip "Connecting Internet"
         1. Use the provided adaptor cable to power the Starlink modem from the UPS.
-        2. Run the ethernet cable from the Starlink modem to the input port on top of LoadSync(tm).
+        2. Run the ethernet cable from the Starlink modem to an Ethernet port on top of LoadSync(tm).
         3. Follow the [Starlink Setup Guide](https://starlink.com/support/article/412a70ca-0d9a-813e-b18f-75c36b84ec06?srsltid=AfmBOorJ5Xbz8_r2wmXyjL0yvitUe96tyCnqscM80Dncu6oDpyfQBAJI).
 
     !!! warning "Changing the Subnet"
@@ -161,7 +170,7 @@ Internet is routed in via a port on the top of the LoadSync(tm) panel.
     !!! tip "Connecting Internet"
         1. Insert the SIM card into the modem in slot 1.
         2. Use the provided adaptor cable to power the LTE modem from the UPS.
-        3. Run the ethernet cable from the LTE modem to the input port on top of LoadSync(tm).
+        3. Run the ethernet cable from the LTE modem to an Ethernet port on top of LoadSync(tm).
         4. Connect the small end of the coax adaptor cable to the `main` port on the modem.
         5. Connect the large end of the coax adaptor cable to the lightning arrestor, mounted to the wall.
         6. Connect the large coax cable to the other end of the lightning arrestor.
@@ -187,7 +196,7 @@ Internet is routed in via a port on the top of the LoadSync(tm) panel.
 
     !!! tip "Connecting Internet"
         1. If needed, use the provided adaptor cable to power your router from the UPS.
-        2. Run the ethernet cable from the router to the input port on top of LoadSync(tm).
+        2. Run the ethernet cable from the router to an Ethernet port on top of LoadSync(tm).
 
     !!! warning "Changing the Subnet"
         It is recommended that you change which subnet your router is configured to.
