@@ -136,7 +136,7 @@ For software configuration and remote access, see the [LoadSync Guide](loadsync.
 
 The easiest way to connect internet to a loadcenter is with Starlink.
 
-Internet is routed in via an Ethernet port on the top of the LoadSync(tm) panel. On panels with two Ethernet ports connected to the same internal switch, either port can connect the site router and the other can connect the miner network switch. Confirm the layout for your panel revision.
+There are two Ethernet ports on top of the LoadSync(tm) panel, connected to the same internal switch. Either port can connect the site router, and the other can connect the miner network switch.
 
 Additional LAN devices may connect to an available switch port where provided. Use an approved cable entry and suitable gland; [contact us](contact.md) for panel-specific guidance before modifying an enclosure.
 

@@ -103,14 +103,12 @@ To discover miners on the network, click the **Re-Scan Miners** button at the to
 
 ### Miner Watchdog
 
-The Watchdog monitors individual miners for low hashrate. Open the **Watchdog** tab on the **Miners** page to configure it. It is off by default so installing an update does not unexpectedly enable automatic miner restarts.
-
-The settings below are for LoadSync 0.9.1.
+The Watchdog monitors individual miners for low hashrate. Open the **Watchdog** tab on the **Miners** page to configure it. It is off by default.
 
 | Setting | Description | Default |
 | --- | --- | --- |
 | Watchdog Enabled | Enable monitoring for degraded miners. | Off |
-| Alarm Only | Raise an alarm instead of automatically rebooting a degraded miner. Available in LoadSync 0.9.0 and later. | Off |
+| Alarm Only | Raise an alarm instead of automatically rebooting a degraded miner. | Off |
 | Hashrate Threshold | Fraction of the miner's expected hashrate below which it is considered degraded. | 50% |
 | Min. Uptime | Minimum software uptime reported by the miner before it is eligible. | 4 hours |
 | Max Reboots | Maximum reboot attempts per miner before it is flagged for repair. | 3 |
@@ -221,10 +219,6 @@ The wattage shown on the **Basic** tab is the miner's reported consumption. The 
 If the miner does not report a numeric power target, the limit may display as `???W`. For example, some WhatsMiner firmware reports a Low or High power mode instead of a numeric limit. This does not mean the miner is drawing zero watts or that a previously applied setting failed. Fleet Manager may display a [default value](#miner-power-limits) in this case.
 
 Power modes and numeric power limits are separate firmware settings. A successfully applied numeric power limit on supported WhatsMiner stock firmware persists across a miner reboot or loss of power. Depending on firmware and LoadSync version, setting a numeric limit may return the miner to Normal mode. Changing tuning settings can temporarily interrupt mining. Verify the reported power limit and actual consumption after the miner settles. Contact support if the limit remains unknown.
-
-### Miner firmware
-
-Stock manufacturer firmware is recommended for WhatsMiner devices. Mixed compatible stock firmware versions can operate together; stable miners do not need to be updated solely to match the rest of the fleet. If a miner has problems, check for a manufacturer-supported update for its exact model and control board. Do not assume aftermarket firmware or automatic bulk firmware updates are supported.
 
 ## Climate
 
@@ -369,7 +363,7 @@ The power page monitors the loadcenter's power distribution units (PDUs) and ele
 
 LoadSync(tm) tracks reasons a port must remain off. A port held off by an automation cannot be energized by a conflicting manual command. A manual off command, when permitted, adds its own hold; releasing an automatic hold does not remove a manual hold.
 
-In LoadSync 0.9.1, manual PDU switching is unavailable while Auto Balance is enabled. It is also restricted during certain other operations, including port mapping. If a command is blocked, check the port status and the active control mode rather than assuming the command was queued. Do not disable Auto Balance just to override a lock.
+Manual PDU switching is unavailable while Auto Balance is enabled. It is also restricted during certain other operations, including port mapping. If a command is blocked, check the port status and the active control mode rather than assuming the command was queued. Do not disable Auto Balance just to override a lock.
 
 ## Engine
 
@@ -634,8 +628,6 @@ To enable them, click the `...` dropdown next to a unit, select `Edit route sett
 ### Multiple sites
 
 Use a different, non-overlapping LAN subnet at each site. Also avoid overlap with the local network from which you connect. Fleet Manager does not remove this requirement for direct access through Tailscale. See [Network connection](index.md#network-connection) for router setup.
-
-Tailscale access is controlled by your tailnet and its route and access policies. Being able to reach the site from your office does not imply that equipment at the site can initiate connections back to the office. Check that the intended direction is allowed before configuring remote services.
 
 ## LoadSync API
 
